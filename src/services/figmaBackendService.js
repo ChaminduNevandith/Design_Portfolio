@@ -12,7 +12,7 @@ const FIGMA_API_BASE = 'https://api.figma.com/v1';
  */
 class FigmaService {
   constructor(accessToken) {
-    this.accessToken = accessToken || process.env.FIGMA_API_TOKEN;
+    this.accessToken = accessToken || globalThis.process?.env?.FIGMA_API_TOKEN;
     if (!this.accessToken) {
       console.warn('Warning: No Figma API token provided');
     }

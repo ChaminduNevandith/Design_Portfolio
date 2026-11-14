@@ -1,152 +1,92 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { projects, uiuxDesigns } from '../data/portfolioData';
 
-import { uiuxDesigns } from "../data/portfolioData";
+gsap.registerPlugin(ScrollTrigger);
+
+const normalize = (items, category, getLink, getTools) => items.map((item) => ({
+  ...item,
+  category,
+  link: getLink(item),
+  tools: getTools(item),
+}));
 
 const Projects = () => {
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
+  const [filter, setFilter] = useState('All');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const rootRef = useRef(null);
+  const stageImageRef = useRef(null);
+  const allItems = useMemo(() => [
+    ...normalize(uiuxDesigns, 'UI/UX Design', (item) => item.figma, (item) => item.tools),
+    ...normalize(projects, 'Development', (item) => item.liveDemo || item.github, (item) => item.technologies),
+  ], []);
+  const items = useMemo(() => filter === 'All' ? allItems : allItems.filter((item) => item.category.startsWith(filter)), [allItems, filter]);
+  const selectedIndex = Math.min(activeIndex, Math.max(items.length - 1, 0));
 
-  const cardVariants = {
-    hidden: {
-      opacity: 0,
-      y: 20,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.45,
-        ease: "easeOut",
-      },
-    },
-  };
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const context = gsap.context(() => {
+      const rows = gsap.utils.toArray('.work-row');
+      const stage = root.querySelector('.work-stage');
+      const list = root.querySelector('.work-list');
+      if (!stage || !list || window.matchMedia('(max-width: 800px)').matches) return;
+      ScrollTrigger.create({
+        trigger: list,
+        start: 'top 18%',
+        end: 'bottom bottom',
+        pin: stage,
+        pinSpacing: false,
+        anticipatePin: 1,
+      });
+      rows.forEach((row, index) => {
+        ScrollTrigger.create({
+          trigger: row,
+          start: 'top 55%',
+          end: 'bottom 45%',
+          onEnter: () => setActiveIndex(index),
+          onEnterBack: () => setActiveIndex(index),
+        });
+      });
+      gsap.from('.work-intro > *', { y: 30, opacity: 0, stagger: .12, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.work-intro', start: 'top 82%', once: true } });
+      ScrollTrigger.refresh();
+    }, root);
+    return () => context.revert();
+  }, [filter, items.length]);
+
+  useLayoutEffect(() => {
+    if (!stageImageRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.fromTo(stageImageRef.current, { clipPath: 'inset(0 100% 0 0)', scale: 1.1 }, { clipPath: 'inset(0 0% 0 0)', scale: 1, duration: .8, ease: 'power4.inOut' });
+  }, [selectedIndex]);
 
   return (
-    <section
-      id="projects"
-      className="py-16 md:py-20 bg-[#B9D7EA]"
-    >
-
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-700"></div>
-      </div>
-
-
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <p className="text-sm font-semibold tracking-[0.18em] text-[#364E6B] mb-3">
-            Selected Work
-          </p>
-
-          <h2 className="text-4xl md:text-5xl font-bold text-[#111e2e]">
-            UI/UX Projects
-          </h2>
-
-          <p className="max-w-xl mx-auto mt-4 text-sm md:text-base leading-6 text-[#364E6B]/90">
-            A selection of web and mobile interfaces designed with simplicity,
-            usability, and user experience in mind.
-          </p>
-        </motion.div>
-
-        {/* Projects */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {uiuxDesigns.map((design, index) => (
-            <motion.article
-              key={design.id || index}
-              variants={cardVariants}
-              whileHover={{
-                y: -6,
-              }}
-              className="group bg-[#DCEBF4] rounded-2xl overflow-hidden border border-[#364E6B]/10 shadow-sm hover:shadow-lg transition-all duration-300"
-            >
-              {/* Project Image */}
-              <div className="relative h-[220px] overflow-hidden bg-[#DCEBF4] ">
-                <img
-                  src={design.image}
-                  alt={design.title}
-                  className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
-                />
-
-                {/* Category */}
-                {design.category && (
-                  <span className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-[#364E6B] text-xs font-semibold shadow-sm">
-                    {design.category}
-                  </span>
-                )}
-              </div>
-
-              {/* Content */}
-              <div className="p-5">
-
-                {/* Title */}
-                <h3 className="text-xl font-bold text-[#111e2e] mb-2">
-                  {design.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-sm leading-6 text-[#364E6B]/70 line-clamp-3">
-                  {design.description}
-                </p>
-
-                {/* Tools */}
-                {design.tools?.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    {design.tools.slice(0, 3).map((tool, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 rounded-full bg-[#111e2e]/80 text-[#B9D7EA] text-xs font-medium"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Bottom */}
-                <div className="flex items-center justify-between mt-5 pt-4 border-t border-[#364E6B]/10">
-                  <span className="text-xs text-[#364E6B]/55">
-                    UI/UX Design
-                  </span>
-
-                  <a
-                    href={design.figma}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1.5 text-sm font-semibold text-[#364E6B] hover:gap-2.5 transition-all duration-300"
-                  >
-                    View Project
-
-                    <ArrowUpRight size={17} />
-                  </a>
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </motion.div>
+    <section id="projects" className="site-section projects work-section" ref={rootRef}>
+      <div className="section-wrap">
+        <div className="work-intro projects-header">
+          <div><p className="eyebrow">Selected work / 02</p><h2 className="section-heading">Work with a point of view.</h2></div>
+          <p className="section-copy">A living archive of interface studies and software projects. Scroll through the work, or choose a direction to explore.</p>
+        </div>
+        <div className="project-filters">{['All', 'UI/UX', 'Development'].map((name) => <button className={`filter ${filter === name ? 'active' : ''}`} onClick={() => setFilter(name)} key={name}>{name}</button>)}</div>
+        <div className="work-layout">
+          <div className="work-stage">
+            <div className="work-stage-frame">
+              <img ref={stageImageRef} className="work-stage-image" src={items[selectedIndex]?.image} alt={items[selectedIndex]?.title} />
+              <div className="work-stage-shade" />
+              <div className="work-stage-top"><span>Selected / {String(selectedIndex + 1).padStart(2, '0')}</span><span>{items.length} projects</span></div>
+              <div className="work-stage-info"><p>{items[selectedIndex]?.category}</p><h3>{items[selectedIndex]?.title}</h3>{items[selectedIndex]?.link?.trim() && <a href={items[selectedIndex].link} target="_blank" rel="noreferrer">Open project <ArrowUpRight size={16} /></a>}</div>
+            </div>
+          </div>
+          <div className="work-list">
+            {items.map((item, index) => <motion.article className={`work-row ${selectedIndex === index ? 'is-active' : ''}`} key={`${item.id}-${item.category}`} data-index={index} onPointerEnter={() => setActiveIndex(index)} onClick={() => setActiveIndex(index)}>
+              <span className="work-row-number">{String(index + 1).padStart(2, '0')}</span>
+              <div><p>{item.category}</p><h3>{item.title}</h3><div className="tag-row">{(item.tools || []).slice(0, 4).map((tool) => <span className="tag" key={tool}>{tool}</span>)}</div></div>
+              <ArrowUpRight className="work-row-arrow" size={20} />
+            </motion.article>)}
+          </div>
+        </div>
       </div>
     </section>
   );
