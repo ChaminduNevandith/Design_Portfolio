@@ -1,95 +1,233 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Code2, Plus } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projects, uiuxDesigns } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const normalize = (items, category, getLink, getTools) => items.map((item) => ({
+const isValidLink = (url) => Boolean(url && url.trim() && !url.includes('yourusername'));
+const countLabel = (count) => String(count).padStart(2, '0');
+
+const designWork = uiuxDesigns.map((item) => ({
   ...item,
-  category,
-  link: getLink(item),
-  tools: getTools(item),
+  type: 'UI/UX Design',
+  primaryLink: item.figma,
+  tools: item.tools,
+  notes: item.highlights || [],
 }));
 
-const Projects = () => {
-  const [filter, setFilter] = useState('All');
-  const [activeIndex, setActiveIndex] = useState(0);
-  const rootRef = useRef(null);
-  const stageImageRef = useRef(null);
-  const allItems = useMemo(() => [
-    ...normalize(uiuxDesigns, 'UI/UX Design', (item) => item.figma, (item) => item.tools),
-    ...normalize(projects, 'Development', (item) => item.liveDemo || item.github, (item) => item.technologies),
-  ], []);
-  const items = useMemo(() => filter === 'All' ? allItems : allItems.filter((item) => item.category.startsWith(filter)), [allItems, filter]);
-  const selectedIndex = Math.min(activeIndex, Math.max(items.length - 1, 0));
+const developmentWork = projects.map((item) => ({
+  ...item,
+  type: 'Software Development',
+  primaryLink: isValidLink(item.liveDemo) ? item.liveDemo : (isValidLink(item.github) ? item.github : ''),
+  sourceLink: isValidLink(item.github) ? item.github : '',
+  tools: item.technologies,
+  notes: item.features || [],
+}));
+
+const tracks = [
+  {
+    id: 'design-work',
+    number: '01',
+    label: 'UI/UX Design',
+    description: 'Wireframes, user flows, UI components, and prototypes for product and web interfaces.',
+    items: designWork,
+  },
+  {
+    id: 'development-work',
+    number: '02',
+    label: 'Software Development',
+    description: 'React interfaces, APIs, dashboards, and full-stack apps — front end through back end.',
+    items: developmentWork,
+  },
+];
+
+const WorkLinks = ({ item }) => (
+  <div className="row-actions">
+    {isValidLink(item.primaryLink) && (
+      <a className="text-link" href={item.primaryLink} target="_blank" rel="noreferrer">
+        View project <ArrowUpRight size={14} />
+      </a>
+    )}
+    {isValidLink(item.sourceLink) && item.sourceLink !== item.primaryLink && (
+      <a className="text-link text-link--muted" href={item.sourceLink} target="_blank" rel="noreferrer">
+        <Code2 size={14} /> Source
+      </a>
+    )}
+  </div>
+);
+
+const WorkNotes = ({ item }) => (item.notes?.length > 0 ? (
+  <details className="work-details">
+    <summary>Project notes <Plus size={14} aria-hidden="true" /></summary>
+    <ul>{item.notes.map((note) => <li key={note}>{note}</li>)}</ul>
+  </details>
+) : null);
+
+const WorkShowcase = ({ items, trackId }) => {
+  const [activePreview, setActivePreview] = useState(0);
+  const rowsRef = useRef(null);
 
   useLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const rows = rowsRef.current;
+    if (!rows) return undefined;
+
     const context = gsap.context(() => {
-      const rows = gsap.utils.toArray('.work-row');
-      const stage = root.querySelector('.work-stage');
-      const list = root.querySelector('.work-list');
-      if (!stage || !list || window.matchMedia('(max-width: 800px)').matches) return;
-      ScrollTrigger.create({
-        trigger: list,
-        start: 'top 18%',
-        end: 'bottom bottom',
-        pin: stage,
-        pinSpacing: false,
-        anticipatePin: 1,
-      });
-      rows.forEach((row, index) => {
+      gsap.utils.toArray('.work-row').forEach((row, index) => {
         ScrollTrigger.create({
           trigger: row,
-          start: 'top 55%',
-          end: 'bottom 45%',
-          onEnter: () => setActiveIndex(index),
-          onEnterBack: () => setActiveIndex(index),
+          start: 'top 62%',
+          end: 'bottom 38%',
+          onEnter: () => setActivePreview(index),
+          onEnterBack: () => setActivePreview(index),
         });
       });
-      gsap.from('.work-intro > *', { y: 30, opacity: 0, stagger: .12, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.work-intro', start: 'top 82%', once: true } });
-      ScrollTrigger.refresh();
-    }, root);
-    return () => context.revert();
-  }, [filter, items.length]);
+    }, rows);
 
-  useLayoutEffect(() => {
-    if (!stageImageRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(stageImageRef.current, { clipPath: 'inset(0 100% 0 0)', scale: 1.1 }, { clipPath: 'inset(0 0% 0 0)', scale: 1, duration: .8, ease: 'power4.inOut' });
-  }, [selectedIndex]);
+    return () => context.revert();
+  }, [items]);
+
+  const featured = items[0];
+  const rest = items.slice(1);
+  const preview = rest[activePreview] || rest[0];
 
   return (
-    <section id="projects" className="site-section projects work-section" ref={rootRef}>
-      <div className="section-wrap">
-        <div className="work-intro projects-header">
-          <div><p className="eyebrow">Selected work / 02</p><h2 className="section-heading">Work with a point of view.</h2></div>
-          <p className="section-copy">A living archive of interface studies and software projects. Scroll through the work, or choose a direction to explore.</p>
-        </div>
-        <div className="project-filters">{['All', 'UI/UX', 'Development'].map((name) => <button className={`filter ${filter === name ? 'active' : ''}`} onClick={() => setFilter(name)} key={name}>{name}</button>)}</div>
-        <div className="work-layout">
-          <div className="work-stage">
-            <div className="work-stage-frame">
-              <img ref={stageImageRef} className="work-stage-image" src={items[selectedIndex]?.image} alt={items[selectedIndex]?.title} />
-              <div className="work-stage-shade" />
-              <div className="work-stage-top"><span>Selected / {String(selectedIndex + 1).padStart(2, '0')}</span><span>{items.length} projects</span></div>
-              <div className="work-stage-info"><p>{items[selectedIndex]?.category}</p><h3>{items[selectedIndex]?.title}</h3>{items[selectedIndex]?.link?.trim() && <a href={items[selectedIndex].link} target="_blank" rel="noreferrer">Open project <ArrowUpRight size={16} /></a>}</div>
+    <>
+      {featured && (
+        <article className="featured-work" data-reveal>
+          {isValidLink(featured.primaryLink) ? (
+            <a className="featured-media" href={featured.primaryLink} target="_blank" rel="noreferrer" aria-label={`View ${featured.title}`}>
+              <div className="featured-image-wrap" data-work-media>
+                <img src={featured.image} alt={featured.title} loading="eager" decoding="async" />
+              </div>
+              <div className="featured-overlay">
+                <span className="mono">Featured / {trackId === 'design-work' ? 'Design' : 'Development'} · {featured.category || featured.type}</span>
+                <h3 className="featured-title">{featured.title}</h3>
+                <span className="featured-cta">View project <ArrowUpRight size={15} /></span>
+              </div>
+            </a>
+          ) : (
+            <div className="featured-media">
+              <div className="featured-image-wrap" data-work-media>
+                <img src={featured.image} alt={featured.title} loading="eager" decoding="async" />
+              </div>
+              <div className="featured-overlay">
+                <span className="mono">Featured / {trackId === 'design-work' ? 'Design' : 'Development'} · {featured.category || featured.type}</span>
+                <h3 className="featured-title">{featured.title}</h3>
+              </div>
             </div>
+          )}
+          <div className="featured-meta">
+            <span className="mono work-category">{featured.category || featured.type}</span>
+            <p className="work-description">{featured.description}</p>
+            <div className="tag-row">
+              {(featured.tools || []).map((tool) => <span className="tag" key={tool}>{tool}</span>)}
+            </div>
+            <WorkLinks item={featured} />
+            <WorkNotes item={featured} />
           </div>
-          <div className="work-list">
-            {items.map((item, index) => <motion.article className={`work-row ${selectedIndex === index ? 'is-active' : ''}`} key={`${item.id}-${item.category}`} data-index={index} onPointerEnter={() => setActiveIndex(index)} onClick={() => setActiveIndex(index)}>
-              <span className="work-row-number">{String(index + 1).padStart(2, '0')}</span>
-              <div><p>{item.category}</p><h3>{item.title}</h3><div className="tag-row">{(item.tools || []).slice(0, 4).map((tool) => <span className="tag" key={tool}>{tool}</span>)}</div></div>
-              <ArrowUpRight className="work-row-arrow" size={20} />
-            </motion.article>)}
+        </article>
+      )}
+
+      <div className="work-index" data-reveal>
+        <div className="work-preview" aria-hidden="true">
+          <div className="work-preview-frame">
+            {rest.map((item, index) => (
+              <img
+                key={`${trackId}-${item.id}`}
+                className={index === activePreview ? 'is-active' : ''}
+                src={item.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
+            {preview && (
+              <div className="work-preview-caption">
+                <span className="mono">{preview.category || preview.type}</span>
+                <strong>{preview.title}</strong>
+              </div>
+            )}
           </div>
+          <p className="work-preview-hint mono">Hover a project to preview · {countLabel(rest.length)} more</p>
+        </div>
+
+        <div className="work-rows" ref={rowsRef}>
+          {rest.map((item, index) => (
+            <article
+              className={`work-row ${index === activePreview ? 'is-active' : ''}`}
+              key={`${trackId}-${item.id}`}
+              onPointerEnter={() => setActivePreview(index)}
+              onFocus={() => setActivePreview(index)}
+            >
+              <span className="mono row-index">{countLabel(index + 2)}</span>
+
+              <div className="row-main">
+                <div className="row-mobile-media">
+                  <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+                </div>
+                <span className="mono row-category">{item.category || item.type} · {item.type}</span>
+                <h3 className="row-title">{item.title}</h3>
+                <p className="row-description">{item.description}</p>
+                <div className="tag-row">
+                  {(item.tools || []).map((tool) => <span className="tag" key={tool}>{tool}</span>)}
+                </div>
+                <WorkLinks item={item} />
+                <WorkNotes item={item} />
+              </div>
+
+              <div className="row-tools" aria-hidden="true">
+                {(item.tools || []).slice(0, 3).map((tool) => <span className="tag" key={tool}>{tool}</span>)}
+              </div>
+              <ArrowUpRight className="row-arrow" size={20} aria-hidden="true" />
+            </article>
+          ))}
         </div>
       </div>
-    </section>
+    </>
   );
 };
+
+const Projects = () => (
+  <section id="projects" className="section projects">
+    <span className="section-ghost projects-ghost" data-chapter-drift="14" aria-hidden="true">02 / WORK</span>
+    <div className="container">
+      <div className="projects-head">
+        <div data-reveal>
+          <p className="kicker">Selected work / 02</p>
+          <h2 className="display section-heading" data-line-reveal data-heading-drift>Design files and <em>working builds.</em></h2>
+        </div>
+        <p className="section-copy" data-reveal>
+          Two tracks: UI/UX design and software development. Pick a track, then scroll through the projects.
+        </p>
+      </div>
+      <span className="section-rule" data-section-rule aria-hidden="true" />
+
+      <nav className="work-tracks-nav" aria-label="Work tracks" data-reveal>
+        {tracks.map((track) => (
+          <a className="track-jump" href={`#${track.id}`} key={track.id}>
+            <span className="mono">{track.number}</span>
+            <strong>{track.label}</strong>
+            <span className="mono">{countLabel(track.items.length)} projects</span>
+          </a>
+        ))}
+      </nav>
+
+      {tracks.map((track) => (
+        <div className="work-track" id={track.id} key={track.id}>
+          <div className="work-track-head" data-reveal>
+            <div>
+              <p className="kicker">Track {track.number} / {countLabel(track.items.length)} projects</p>
+              <h3 className="display work-track-title" data-line-reveal>{track.label}</h3>
+            </div>
+            <p className="section-copy">{track.description}</p>
+          </div>
+          <WorkShowcase items={track.items} trackId={track.id} />
+        </div>
+      ))}
+    </div>
+  </section>
+);
 
 export default Projects;

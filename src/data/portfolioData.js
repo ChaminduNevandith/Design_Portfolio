@@ -1,10 +1,22 @@
 // Portfolio sample data
+import legalmindImage from '../assets/projects/legalmind.webp';
+import legalDatasetImage from '../assets/projects/legal-dataset.webp';
+import harborreadsImage from '../assets/projects/harborreads.webp';
+import tomatoDiseaseImage from '../assets/projects/tomato-disease.webp';
+import musicWebsiteImage from '../assets/projects/music-website.webp';
+import ecommerceImage from '../assets/projects/ecommerce.webp';
+import invoiceImage from '../assets/projects/invoice.webp';
+import mobileEcommerceImage from '../assets/projects/mobile-ecommerce.webp';
+import patientStockImage from '../assets/projects/patient-stock.webp';
+import socialMediaImage from '../assets/projects/social-media.webp';
+import tourismImage from '../assets/projects/tourism.webp';
+
 export const projects = [
   {
     id: 1,
     title: "LegalMind - AI-Powered Sinhala Legal document summarization and Analysis",
-    description: "This project is an AI-powered web system that summarizes and analyzes Sinhala legal documents to make legal information more accessible to non-expert Sri Lankan citizens. It simplifies complex legal language in contracts, court rulings, and regulations, addressing the lack of NLP tools available for Sinhala legal text processing.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiVomsRngNjXXa7YCdXinA6kA0LtYA_tcIqg&s",
+    description: "A web system that summarizes and analyzes Sinhala legal documents using AI. It turns dense language from contracts, court rulings, and regulations into plainer text for non-expert Sri Lankan citizens, where NLP tools for Sinhala legal text are limited.",
+    image: legalmindImage,
     technologies: ["React", "Node.js", "Express", "XAMPP","SQL", "FASTAPI", "Tailwind CSS" , "MT5 model Fine-tuning"],
     features: [
       "Summarize Sinhala Legal Documents",
@@ -19,8 +31,8 @@ export const projects = [
   {
     id: 2,
     title: "Dataset Creation for Sinhala Legal Document Summarization and Analysis",
-    description: "This project is an AI-powered web system that summarizes and analyzes Sinhala legal documents to improve legal accessibility for non-expert Sri Lankan citizens. A custom Sinhala legal dataset was created using contracts, court rulings, and regulations to support summarization and analysis, addressing the limited NLP resources available for Sinhala legal text processing.",
-    image: "https://storage.googleapis.com/kaggle-datasets-images/9224611/14441669/476128e3d909fd1229e89514dd1a22ee/dataset-cover.jpeg?t=2026-01-09-11-40-23",
+    description: "A dataset for an AI legal-document summarization project. I collected and organized Sinhala contracts, court rulings, and regulations to support summarization and analysis, where NLP resources are limited.",
+    image: legalDatasetImage,
     technologies: ["Python", "Tesseract OCR", "Validation"],
     features: [
       "Dataset Creation for Sinhala Legal Document Summarization and Analysis",
@@ -31,8 +43,8 @@ export const projects = [
   {
     id: 3,
     title: "HarborReads - Book recommendation Chatbot ",
-    description: "University software development group project using react , node.js ,Lang chain and openAI. chatbot base book recommendation web application.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPm7EZT6dx2GP1eJvyqU88UebXBbxCXnblvw&s",
+    description: "University group project: a chatbot-based book recommendation app built with React, Node.js, LangChain, and OpenAI.",
+    image: harborreadsImage,
     technologies: ["React","Node", "MongoDB", "Tailwind CSS", "Docker", "Lang chain","openAI"],
     features: [
       "Create, update, and delete tasks",
@@ -48,8 +60,8 @@ export const projects = [
   {
     id: 4,
     title: "Tomato Disease Detection System",
-    description: "A machine learning-based system for detecting and classifying tomato plant diseases.",
-    image: "https://yardandgarden.extension.iastate.edu/files/inline-images/PXL_20250701_183211004%20%281%29%20%281%29%20%282%29.jpg",
+    description: "A machine learning system that detects and classifies diseases in tomato plants.",
+    image: tomatoDiseaseImage,
     technologies: [ "EfficientNetV2B0 Fine-tuning", "Python", "Google Colab"],
     features: [
       "Tomato leaf image classification",
@@ -61,8 +73,8 @@ export const projects = [
   {
     id: 5,
     title: "Music Website",
-    description: "University group project using web technologies. Details about the evolution of music throughout history, including rock, pop, hip hop, rap, and some important details about musical groups.(HTML/CSS/JAVASCRIPT)",
-    image: "https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/6746ec796cc045001dc39b5a.jpg",
+    description: "University group project about the history of music — rock, pop, hip hop, rap, and key groups — built with HTML, CSS, and JavaScript.",
+    image: musicWebsiteImage,
     technologies: ["HTML", "CSS", "JavaScript"],
     features: [
       "Mussic history timeline",
@@ -75,8 +87,8 @@ export const projects = [
   {
     id: 6,
     title: "E-commerce Website",
-    description: "A modern e-commerce platform with a focus on user experience and seamless shopping functionality.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP9dsD39rGdMnbdv1SwgXn4oVVbmWkneOARw&s",
+    description: "An online store built with React, Node.js, MySQL, and Tailwind CSS, with product updates, accounts, cart, checkout, and order tracking.",
+    image: ecommerceImage,
     technologies: ["React", "Node.js", "MYSQL" , "Tailwind CSS"],
     features: [
       "Real-time product updates",
@@ -94,8 +106,8 @@ export const uiuxDesigns = [
   {
     id: 1,
     title: "POS and invoice management system design",
-    description: "A streamlined platform design for sales, invoicing, inventory tracking, customer management, payments, reporting, and business operations.",
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=300&fit=crop",
+    description: "Interface design for POS billing, invoices, inventory, customers, payments, and reports.",
+    image: invoiceImage,
     category: "Design System",
     tools: ["Figma", "Prototyping", "UI Components"],
     highlights: [
@@ -109,8 +121,8 @@ export const uiuxDesigns = [
   {
     id: 2,
     title: "E-Commerce Platform UI",
-    description: "Beautiful and intuitive user interface for an e-commerce platform with focus on conversion optimization and user experience.",
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=300&fit=crop",
+    description: "E-commerce UI covering product pages, browsing, and checkout, with conversion in mind.",
+    image: ecommerceImage,
     category: "UI Design",
     tools: ["Figma", "Wireframing", "User Testing"],
     highlights: [
@@ -124,8 +136,8 @@ export const uiuxDesigns = [
   {
     id: 3,
     title: "Mobile E-commerce website",
-    description: "A comprehensive design system for a mobile finance application with accessible components, consistent branding, and smooth micro-interactions.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=300&fit=crop",
+    description: "A mobile commerce design with accessible components, consistent branding, and small interaction details.",
+    image: mobileEcommerceImage,
     category: "UI Design",
     tools: ["Figma", "Wireframing", "Prototyping"],
     highlights: [
@@ -139,8 +151,8 @@ export const uiuxDesigns = [
   {
     id: 4,
     title: "Social media website",
-    description: "A modern social networking platform that enables users to connect, share posts, interact through likes and comments, follow others, and engage in real-time communication within a user-friendly and responsive environment.",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
+    description: "Responsive social site design: profiles, posts, likes, comments, follows, and live updates.",
+    image: socialMediaImage,
     category: "Social Media",
     tools: ["Figma", "Animation", "User Journey"],
     highlights: [
@@ -154,8 +166,8 @@ export const uiuxDesigns = [
   {
     id: 5,
     title: "patient and stock management system design",
-    description: "Clean and accessible interface for a healthcare mobile app with focus on patient data privacy and ease of use.",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&h=300&fit=crop",
+    description: "Healthcare app UI for patient records, appointments, and stock tasks, with privacy and accessibility in mind.",
+    image: patientStockImage,
     category: "Medical App",
     tools: ["Figma", "Accessibility", "Wireframing"],
     highlights: [
@@ -168,8 +180,8 @@ export const uiuxDesigns = [
   {
     id: 6,
     title: "Toursim website design",
-    description: "A visually engaging travel platform designed to showcase destinations, tour packages, accommodations, and booking services, helping travelers discover and plan memorable trips with ease.",
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=300&fit=crop",
+    description: "Travel site design for destinations, tour packages, stays, and booking, with simple browsing and trip planning.",
+    image: tourismImage,
     category: "Web Design",
     tools: ["Figma", "User Testing", "Design Audit"],
     highlights: [
@@ -183,9 +195,19 @@ export const uiuxDesigns = [
 ];
 
 export const skills = {
+  design: [
+    { name: "UI/UX Design", level: "Expert" },
+    { name: "Figma", level: "Expert" },
+    { name: "Wireframing", level: "Expert" },
+    { name: "Prototyping", level: "Expert" },
+    { name: "Design Systems", level: "Expert" },
+    { name: "User Research", level: "Expert" },
+    { name: "Canva", level: "Expert" },
+  ],
   frontend: [
     { name: "React", level: "Expert" },
     { name: "JavaScript", level: "Expert" },
+    { name: "TypeScript", level: "Expert" },
     { name: "Tailwind CSS", level: "Expert" },
     { name: "HTML/CSS", level: "Expert" },
     { name: "Framer Motion", level: "Expert" },
@@ -227,7 +249,7 @@ export const experience = [
     company: "Codez Solutions",
     location: "Aluthwala, Sri Lanka",
     duration: "2023 - 2024",
-    description: "Designed user interfaces and user experiences for web and mobile applications, creating wireframes, prototypes, and high-fidelity designs while collaborating with development teams.",
+    description: "Designed web and mobile interfaces, including wireframes, prototypes, and finished screens, while working with developers.",
   },
   {
     id: 2,
@@ -235,7 +257,7 @@ export const experience = [
     company: "Asipiya Soft Solution",
     location: "Kalaniya, Sri Lanka",
     duration: "2024 - 2025",
-    description: "Developed and maintained web applications, implemented features using modern technologies, and worked on both frontend and backend development tasks.",
+    description: "Built and maintained web apps, adding features across both the front end and back end.",
   },
   {
     id: 3,
@@ -243,30 +265,25 @@ export const experience = [
     company: "Self employed",
     location: "Kalaniya, Sri Lanka",
     duration: "2025 - present",
-    description: "Developed and maintained web applications, implemented features using modern technologies, and worked on both frontend and backend development tasks.",
+    description: "Worked as a freelance designer-developer, taking ideas from research, wireframes, and prototypes through front-end and back-end implementation, testing, and launch.",
   },
 ];
 
 export const socialLinks = [
   {
     name: "GitHub",
-    url: "https://github.com/yourusername",
+    url: "https://github.com/ChaminduNevandith",
     icon: "Github",
   },
   {
     name: "LinkedIn",
-    url: "https://linkedin.com/in/yourusername",
+    url: "https://www.linkedin.com/in/chamindu-nevandith-1691b9278/",
     icon: "Linkedin",
   },
   {
     name: "Email",
-    url: "mailto:your.email@example.com",
+    url: "mailto:cnewandith123@gmail.com",
     icon: "Mail",
-  },
-  {
-    name: "Twitter",
-    url: "https://twitter.com/yourusername",
-    icon: "Twitter",
   },
 ];
 

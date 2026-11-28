@@ -1,29 +1,48 @@
 import { ArrowDownRight, Lightbulb, Palette, Zap } from 'lucide-react';
-import { motion } from 'framer-motion';
 import CVFile from '../assets/Chamindu_Nevandith_CV.pdf';
 
 const features = [
   ['01', Palette, 'Design tools', 'Figma, Canva, Auto Layout, wireframes, prototypes, and reusable components.'],
-  ['02', Zap, 'Clean interfaces', 'Visually appealing layouts with a focus on clarity, consistency, and usability.'],
-  ['03', Lightbulb, 'Creative problem solving', 'Turning ideas and user problems into practical and effective design solutions.'],
+  ['02', Zap, 'Clean interfaces', 'Layouts built around clear content, consistent patterns, and easy navigation.'],
+  ['03', Lightbulb, 'Problem solving', 'Turning user problems into clear layouts and working screens.'],
 ];
 
 const About = () => (
-  <section id="about" className="site-section about">
-    <div className="section-wrap">
+  <section id="about" className="section about">
+    <span className="section-ghost about-ghost" data-chapter-drift="12" aria-hidden="true">01 / ABOUT</span>
+    <div className="container">
       <div className="about-grid">
-        <div><div className="about-index">01</div><p className="eyebrow">A little about me</p></div>
-        <motion.div className="about-copy" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .7 }}>
-          <h2 className="section-heading">Curious by nature, intentional by design.</h2>
-          <p className="section-copy">I’m a passionate UI/UX Designer who enjoys creating clean, simple, and user-friendly digital experiences. I focus on understanding user needs and turning ideas into intuitive designs that are both visually appealing and easy to use.</p>
-          <p className="section-copy">I have experience designing responsive web and mobile interfaces, creating wireframes, prototypes, and user flows using tools like Figma. I always try to keep my designs practical, consistent, and focused on making the overall user experience better.</p>
-          <a className="button-primary" href={CVFile} download="Chamindu_Nevandith_CV.pdf">Download resume <ArrowDownRight size={17} /></a>
-        </motion.div>
+        <div className="about-aside" data-reveal>
+          <span className="section-index" aria-hidden="true">01</span>
+          <p className="kicker">A little about me</p>
+        </div>
+
+        <div className="about-copy">
+          <h2 className="display section-heading" data-line-reveal data-heading-drift>
+            From wireframes to <em>working pages.</em>
+          </h2>
+          <div className="about-body" data-stagger>
+            <p>I’m a UI/UX designer. I start with what people need, then work through wireframes and prototypes until the layout is easy to follow.</p>
+            <p>I’ve designed responsive web and mobile interfaces with user flows and components in Figma. I keep patterns consistent so each screen has a clear job.</p>
+            <p>I also build responsive web apps with React, JavaScript/TypeScript, Node.js, and REST APIs, so I can take a design through to implementation.</p>
+            <a className="button button--solid" href={CVFile} download="Chamindu_Nevandith_CV.pdf">Download resume <ArrowDownRight size={17} /></a>
+          </div>
+        </div>
       </div>
-      <div className="about-features">
-        {features.map(([number, Icon, title, description]) => <motion.div className="feature" key={title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: Number(number) * .1 }}>
-          <span className="feature-number">{number}</span><Icon size={20} color="var(--navy)" style={{ float: 'right' }} /><h3>{title}</h3><p>{description}</p>
-        </motion.div>)}
+
+      <span className="section-rule" data-section-rule aria-hidden="true" />
+
+      <div className="about-features" data-stagger>
+        {features.map(([number, Icon, title, description]) => (
+          <article className="feature" key={title}>
+            <div className="feature-top">
+              <span className="mono feature-number">{number}</span>
+              <Icon size={20} aria-hidden="true" />
+            </div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>

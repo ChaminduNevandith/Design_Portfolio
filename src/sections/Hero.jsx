@@ -1,33 +1,70 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import { motion } from 'framer-motion';
 import profileImg from '../assets/profile1.png';
-
-const splitWord = (word) => [...word].map((letter, index) => <span className="hero-char" key={`${letter}-${index}`}>{letter}</span>);
+import { contactInfo } from '../data/portfolioData';
 
 const Hero = () => (
   <>
-    <section id="home" className="site-section hero">
-      <div className="orb" style={{ width: 260, height: 260, right: '-5%', top: '14%', background: 'rgba(214,230,242,.85)' }} />
-      <div className="grain" />
-      <div className="section-wrap hero-grid">
-        <motion.div className="hero-copy" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .8 }}>
-          <div className="hero-kicker">Independent designer & developer</div>
-          <h1 className="hero-title"><span className="hero-word">{splitWord('Ideas')}</span><span className="hero-word">{splitWord('into impact.')}</span></h1>
-          <p className="hero-lede">I’m Chamindu Nevandith - a UI/UX designer who enjoys creating clean, simple, and useful digital experiences that live on the internet.</p>
-          <div className="hero-actions">
-            <a className="button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
-            <a className="button-ghost" href="#contact">Start a conversation <ArrowDownRight size={17} /></a>
+    <section id="home" className="hero" aria-labelledby="hero-title">
+      <div className="hero-ghost" data-hero-ghost aria-hidden="true">CN</div>
+      <div className="container hero-grid">
+        <div className="hero-copy" data-hero-copy>
+          <p className="kicker hero-kicker" data-hero-kicker>
+            <span className="status-dot" aria-hidden="true" />
+            Independent designer &amp; developer
+            <span className="kicker-divider">/</span>
+            Freelance · 2025 — now
+          </p>
+
+          <h1 id="hero-title" className="hero-title">
+            <span className="hero-line"><span className="hero-line-inner" data-hero-word-inner>Designing screens</span></span>
+            <span className="hero-line"><span className="hero-line-inner" data-hero-word-inner>and building them</span></span>
+            <span className="hero-line"><span className="hero-line-inner" data-hero-word-inner>for the <em>web.</em></span></span>
+          </h1>
+
+          <p className="hero-lede" data-hero-lede>
+            I’m Chamindu Nevandith, a UI/UX designer and software developer. I take projects from early sketches to working pages.
+          </p>
+
+          <div className="hero-actions" data-hero-actions>
+            <a className="button button--solid" href="#projects">Explore the work <ArrowUpRight size={17} /></a>
+            <a className="button button--outline" href="#contact">Start a conversation <ArrowDownRight size={17} /></a>
           </div>
-        </motion.div>
-        <motion.div className="hero-art" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: .25 }}>
-          <div className="hero-image-wrap"><img src={profileImg} alt="Chamindu Nevandith" /></div>
-          <div className="hero-image-label">DESIGN<br />DEVELOP<br />REPEAT</div>
-          <p className="hero-note">Currently shaping thoughtful interfaces and learning something new every day.</p>
-        </motion.div>
+
+          <div className="hero-meta" data-hero-lede>
+            <span>Based in {contactInfo.location.split(',').slice(-2).join(',').trim()}</span>
+            <span>UI/UX Design · Software Development</span>
+          </div>
+        </div>
+
+        <div className="hero-media" data-hero-media>
+          <div className="hero-media-frame">
+            <img src={profileImg} alt="Chamindu Nevandith, UI/UX designer and software developer" />
+          </div>
+          <div className="hero-media-footer">
+            <div className="hero-badge" data-hero-badge aria-hidden="true">
+              <span>Design</span><span>Develop</span><span>Repeat</span>
+            </div>
+            <p className="hero-note">Currently designing, building, and learning as I go.</p>
+          </div>
+        </div>
       </div>
-      <a className="hero-scroll" href="#about">Scroll to discover</a>
+
+      <a className="hero-scroll" href="#about" data-hero-scroll>
+        Scroll to explore <span aria-hidden="true" />
+      </a>
     </section>
-    <div className="marquee" aria-hidden="true"><div className="marquee-track"><span>UI/UX design</span>✦<span>software development</span>✦<span>human-centred thinking</span>✦<span>UI/UX design</span>✦<span>software development</span>✦<span>human-centred thinking</span>✦</div></div>
+
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-scroll" data-marquee>
+        <div className="marquee-track">
+          {Array.from({ length: 4 }, (_, index) => (
+            <span className="marquee-set" key={index}>
+              UI/UX design <i>✳</i> software development <i>✳</i> user research <i>✳</i> prototypes <i>✳</i> design systems <i>✳</i>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   </>
 );
 
